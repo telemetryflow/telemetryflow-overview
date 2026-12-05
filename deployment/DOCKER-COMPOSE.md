@@ -87,7 +87,7 @@ TelemetryFlow ships several deployment options (see the `telemetryflow-deploymen
 
 The single-host compose now mirrors the platform monolith's service set: PostgreSQL,
 ClickHouse, **Valkey ×2** (`cache-valkey` + `queue-valkey`), NATS, Backend, Frontend,
-**TFO-Collector 1.4.0**, **TFO-Agent 1.3.7**, **Jaeger** (monitoring profile), and
+**TFO-Collector 1.4.0**, **TFO-Agent 1.3.8**, **Jaeger** (monitoring profile), and
 Portainer (tools profile). Redis is still available as an optional cache fallback.
 
 ## Prerequisites

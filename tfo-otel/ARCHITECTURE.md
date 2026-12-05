@@ -61,7 +61,7 @@ graph TB
         end
     end
 
-    subgraph "Tier 2: Edge Collection (TFO-Agent v1.3.7)"
+    subgraph "Tier 2: Edge Collection (TFO-Agent v1.3.8)"
         AGENT1[Agent - Host 1<br/>:4317, :4318]
         AGENT2[Agent - Host 2<br/>:4317, :4318]
         AGENT3[Agent - Host N<br/>:4317, :4318]
@@ -106,7 +106,7 @@ graph TB
 
 ```mermaid
 graph TB
-    subgraph "TFO-Agent v1.3.7 (Go 1.26, OTEL SDK v1.47.0)"
+    subgraph "TFO-Agent v1.3.8 (Go 1.26, OTEL SDK v1.48.0)"
         subgraph "Native Collectors"
             RC_SYS[System<br/>CPU, Memory, Disk, Network]
             RC_NODE[Node Exporter<br/>130+ Metrics]
@@ -210,7 +210,7 @@ graph TB
 ```mermaid
 sequenceDiagram
     participant App as Application<br/>(OTEL SDK)
-    participant Agent as TFO-Agent v1.3.7
+    participant Agent as TFO-Agent v1.3.8
     participant Collector as TFO-Collector v1.4.0
     participant TFO as TelemetryFlow API<br/>:3000
     participant CH as ClickHouse
@@ -248,7 +248,7 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     participant Logger as Application Logger
-    participant Agent as TFO-Agent v1.3.7
+    participant Agent as TFO-Agent v1.3.8
     participant Collector as TFO-Collector v1.4.0
     participant TFO as TelemetryFlow API<br/>:3000
     participant CH as ClickHouse
@@ -276,7 +276,7 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     participant App as Application<br/>(Instrumented)
-    participant Agent as TFO-Agent v1.3.7
+    participant Agent as TFO-Agent v1.3.8
     participant Collector as TFO-Collector v1.4.0
     participant TFO as TelemetryFlow API<br/>:3000
     participant CH as ClickHouse
@@ -379,7 +379,7 @@ graph LR
     end
 
     subgraph "Agent Level"
-        SDK -->|2. Forward| AGENT[TFO-Agent v1.3.7]
+        SDK -->|2. Forward| AGENT[TFO-Agent v1.3.8]
         AGENT -->|3. Batch| AGENT
     end
 
@@ -500,7 +500,7 @@ graph TB
 graph TB
     subgraph "Edge Location"
         APP[Applications]
-        AGENT[TFO-Agent v1.3.7<br/>Disk-Backed Buffer<br/>500MB]
+        AGENT[TFO-Agent v1.3.8<br/>Disk-Backed Buffer<br/>500MB]
     end
 
     subgraph "Cloud"

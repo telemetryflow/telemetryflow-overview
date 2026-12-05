@@ -26,7 +26,7 @@
 
 ## Overview
 
-This guide provides production-grade deployment patterns for TFO-OTEL components (Agent v1.3.7 and Collector v1.4.0). Choose the pattern that best fits your infrastructure, scale, and reliability requirements.
+This guide provides production-grade deployment patterns for TFO-OTEL components (Agent v1.3.8 and Collector v1.4.0). Choose the pattern that best fits your infrastructure, scale, and reliability requirements.
 
 ### Decision Matrix
 
@@ -46,18 +46,18 @@ This guide provides production-grade deployment patterns for TFO-OTEL components
 ```mermaid
 graph TB
     subgraph PATTERN1[Hub-and-Spoke]
-        APPS1[Applications + DB + K8s] --> AGENTS1[TFO-Agents v1.3.7]
+        APPS1[Applications + DB + K8s] --> AGENTS1[TFO-Agents v1.3.8]
         AGENTS1 --> COLLECTORS1[TFO-Collector v1.4.0<br/>tfoauth + tfo]
         COLLECTORS1 --> PLATFORM1[TelemetryFlow]
     end
 
     subgraph PATTERN2[Direct-to-Platform]
-        APPS2[Applications + DB + K8s] --> AGENTS2[TFO-Agents v1.3.7]
+        APPS2[Applications + DB + K8s] --> AGENTS2[TFO-Agents v1.3.8]
         AGENTS2 --> PLATFORM2[TelemetryFlow]
     end
 
     subgraph PATTERN3[Edge Buffering]
-        APPS3[Applications] --> AGENTS3[TFO-Agents v1.3.7<br/>+ Disk Buffer]
+        APPS3[Applications] --> AGENTS3[TFO-Agents v1.3.8<br/>+ Disk Buffer]
         AGENTS3 -.->|When online| PLATFORM3[TelemetryFlow]
     end
 
@@ -78,11 +78,11 @@ graph TB
 graph TB
     subgraph REGION1[Region: US-East]
         subgraph CLUSTER1[K8s Cluster 1]
-            APPS1[Applications] --> AGENT1[TFO-Agent v1.3.7<br/>DaemonSet<br/>K8s + cAdvisor + eBPF]
+            APPS1[Applications] --> AGENT1[TFO-Agent v1.3.8<br/>DaemonSet<br/>K8s + cAdvisor + eBPF]
         end
 
         subgraph CLUSTER2[K8s Cluster 2]
-            APPS2[Applications + DB] --> AGENT2[TFO-Agent v1.3.7<br/>DaemonSet<br/>K8s + DB Collectors]
+            APPS2[Applications + DB] --> AGENT2[TFO-Agent v1.3.8<br/>DaemonSet<br/>K8s + DB Collectors]
         end
 
         COLLECTOR1[TFO-Collector v1.4.0<br/>OCB Native + tfoauth<br/>3 replicas]
@@ -90,7 +90,7 @@ graph TB
 
     subgraph REGION2[Region: US-West]
         subgraph CLUSTER3[K8s Cluster 3]
-            APPS3[Applications] --> AGENT3[TFO-Agent v1.3.7<br/>DaemonSet]
+            APPS3[Applications] --> AGENT3[TFO-Agent v1.3.8<br/>DaemonSet]
         end
 
         COLLECTOR2[TFO-Collector v1.4.0<br/>OCB Native + tfoauth<br/>3 replicas]
@@ -138,7 +138,7 @@ spec:
       dnsPolicy: ClusterFirstWithHostNet
       containers:
         - name: tfo-agent
-          image: telemetryflow/telemetryflow-agent:1.3.7
+          image: telemetryflow/telemetryflow-agent:1.3.8
           imagePullPolicy: IfNotPresent
           args:
             - start
@@ -398,7 +398,7 @@ spec:
     spec:
       containers:
         - name: tfo-agent
-          image: telemetryflow/telemetryflow-agent:1.3.7
+          image: telemetryflow/telemetryflow-agent:1.3.8
           env:
             - name: TELEMETRYFLOW_API_ENDPOINT
               value: "https://api.telemetryflow.id/api"
@@ -435,7 +435,7 @@ spec:
     spec:
       containers:
         - name: tfo-agent
-          image: telemetryflow/telemetryflow-agent:1.3.7
+          image: telemetryflow/telemetryflow-agent:1.3.8
           env:
             - name: TELEMETRYFLOW_API_ENDPOINT
               value: "https://api.telemetryflow.id/api"
@@ -520,7 +520,7 @@ graph TB
 
 ```mermaid
 graph TB
-    AGENTS[TFO-Agents v1.3.7] --> LB[Load Balancer]
+    AGENTS[TFO-Agents v1.3.8] --> LB[Load Balancer]
 
     LB --> COLLECTOR1[Collector 1<br/>tfoauth + tfo]
     LB --> COLLECTOR2[Collector 2<br/>tfoauth + tfo]

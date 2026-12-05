@@ -667,9 +667,9 @@ Registry composables bridge registries to components:
 
 ### TFO-Agent
 
-**TFO-Agent v1.3.7** - Go-based telemetry agent:
+**TFO-Agent v1.3.8** - Go-based telemetry agent:
 
-- Go 1.26, OTEL SDK v1.47.0
+- Go 1.26, OTEL SDK v1.48.0
 - 15+ collectors, 39+ integrations
 - eBPF-based kernel monitoring (28 metrics)
 - Docker/cAdvisor integration (32 per-container metrics)

@@ -86,7 +86,7 @@
   error tracking with a Sentry-compatible ingest gateway (DSN-authenticated, gated
   off by default), JS source-map symbolication, and an HMAC-verified Sentry webhook
   with trace-id correlation. **Deployment Tracking** is in groundwork.
-- **TFO-Agent v1.3.7** — deployment reporting (`tfo-agent deploy`), a local RUM
+- **TFO-Agent v1.3.8** — deployment reporting (`tfo-agent deploy`), a local RUM
   ingestion edge (`tfo-agent rum-proxy`), and PostgreSQL 14→18 DB-collector
   compatibility.
 - **TFO-Collector v1.4.0** — OpenTelemetry Collector **0.165** (core 0.165.0 /
@@ -285,7 +285,7 @@ sequenceDiagram
 
 ### 2. Infrastructure Monitoring
 
-#### TFO Agent v1.3.7 — One-For-All Collector
+#### TFO Agent v1.3.8 — One-For-All Collector
 
 **New in v1.3.6/1.3.7:** deployment reporting (`tfo-agent deploy`), a local RUM ingestion edge (`tfo-agent rum-proxy`), and PostgreSQL 14→18 compatibility across the DB collectors (PostgreSQL/MySQL/MSSQL/MongoDB/TimescaleDB).
 
@@ -299,7 +299,7 @@ graph TB
         CAD["cAdvisor"]
     end
 
-    subgraph Agent["TFO Agent v1.3.7 (Go 1.26, OTEL SDK v1.47.0)"]
+    subgraph Agent["TFO Agent v1.3.8 (Go 1.26, OTEL SDK v1.48.0)"]
         NE_MOD["Node Exporter<br/>CPU, Memory, DiskIO,<br/>Filesystem, Network, Load"]
         K8S_MOD["Kubernetes<br/>Nodes, Pods, Deployments,<br/>Services, HPA, PDB, Events"]
         CAD_MOD["cAdvisor<br/>Container CPU, Memory,<br/>Network, Filesystem"]
@@ -622,7 +622,7 @@ flowchart TB
     end
 
     subgraph Collection["Collection Layer"]
-        AGENT["TFO Agent v1.3.7<br/>Node Exporter + K8s<br/>+ cAdvisor + DB + eBPF"]
+        AGENT["TFO Agent v1.3.8<br/>Node Exporter + K8s<br/>+ cAdvisor + DB + eBPF"]
         TFOC["TFO Collector v1.4.0<br/>OCB Native<br/>v1/v2 Endpoints"]
     end
 
@@ -826,7 +826,7 @@ For detailed architecture documentation, see:
 | ---------------- | --------------------- | -------- | ------------------------------------- |
 | **Agent**        | Go                    | 1.26+    | TFO Agent (infrastructure collection) |
 | **Collector**    | Go (OCB)              | 1.26+    | TFO Collector (OTLP gateway)          |
-| **OTEL SDK**     | OpenTelemetry Go      | v1.43.0  | Agent instrumentation                 |
+| **OTEL SDK**     | OpenTelemetry Go      | v1.48.0  | Agent instrumentation                 |
 | **OTEL Core**    | OpenTelemetry         | v1.58.0  | Collector core                        |
 | **OTEL Contrib** | OpenTelemetry Contrib | v0.152.0 | Collector community components        |
 
