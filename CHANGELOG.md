@@ -7,7 +7,11 @@
 
   <h3>TelemetryFlow Platform - Overview Documentation</h3>
 
-[![Version](https://img.shields.io/badge/version-2.6.0-blue.svg)](CHANGELOG.md)
+[![TFO-Platform](https://img.shields.io/badge/TFO--Platform-v2.6.0-blue.svg)](CHANGELOG.md)
+[![TFO-Agent](https://img.shields.io/badge/TFO--Agent-v1.3.8-00ADD8.svg)](CHANGELOG.md)
+[![TFO-Agent Flare](https://img.shields.io/badge/TFO--Agent%20Flare-v1.3.8-00ACC1.svg)](CHANGELOG.md)
+[![TFO-Collector](https://img.shields.io/badge/TFO--Collector-v1.4.0-1565C0.svg)](CHANGELOG.md)
+[![OTel Collector](https://img.shields.io/badge/OTel%20Collector-0.165-425CC7?logo=opentelemetry)](https://opentelemetry.io/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)](LICENSE)
 [![NestJS](https://img.shields.io/badge/NestJS-11.x-E0234E?logo=nestjs)](https://nestjs.com/)
 [![Vue](https://img.shields.io/badge/Vue-3.5.24-4FC08D?logo=vue.js)](https://vuejs.org/)
