@@ -75,7 +75,7 @@ graph TB
     end
 
     subgraph "Tier 4: Backend"
-        TFO[TelemetryFlow Platform v1.4.0<br/>NestJS + Vue 3<br/>:3000<br/>ClickHouse + PostgreSQL]
+        TFO[TelemetryFlow Platform v2.6.0<br/>NestJS + Vue 3<br/>:3000<br/>ClickHouse + PostgreSQL]
     end
 
     APP1 & APP2 & APP3 -->|OTLP| AGENT1
@@ -463,7 +463,7 @@ graph TB
     end
 
     subgraph "Central"
-        TFO[TelemetryFlow Platform v1.4.0<br/>Multi-Region]
+        TFO[TelemetryFlow Platform v2.6.0<br/>Multi-Region]
     end
 
     AGENT1 & AGENT2 & AGENT3 --> COLL_EAST

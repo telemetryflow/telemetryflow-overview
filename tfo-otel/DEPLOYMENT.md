@@ -96,7 +96,7 @@ graph TB
         COLLECTOR2[TFO-Collector v1.4.0<br/>OCB Native + tfoauth<br/>3 replicas]
     end
 
-    PLATFORM[TelemetryFlow Platform v1.4.0<br/>:3000]
+    PLATFORM[TelemetryFlow Platform v2.6.0<br/>:3000]
 
     AGENT1 -->|OTLP HTTP| COLLECTOR1
     AGENT2 -->|OTLP HTTP| COLLECTOR1
@@ -131,7 +131,7 @@ spec:
     metadata:
       labels:
         app: tfo-agent
-        version: "1.2.0"
+        version: "1.3.8"
     spec:
       serviceAccountName: tfo-agent
       hostNetwork: true
@@ -201,7 +201,7 @@ spec:
     metadata:
       labels:
         app: tfo-collector
-        version: "1.2.1"
+        version: "1.4.0"
     spec:
       serviceAccountName: tfo-collector
       containers:

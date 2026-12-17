@@ -229,7 +229,7 @@ graph TB
     end
 
     subgraph "Backend Tier"
-        TFO[TelemetryFlow Platform v1.4.0<br/>:3000]
+        TFO[TelemetryFlow Platform v2.6.0<br/>:3000]
     end
 
     APP1 -->|OTLP gRPC/HTTP| AGENT

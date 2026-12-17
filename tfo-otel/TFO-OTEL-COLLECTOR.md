@@ -5,8 +5,8 @@
 - **Component:** TelemetryFlow Collector (OCB Native)
 - **Collector Version:** v1.4.0
 - **Go Version:** 1.26+
-- **OpenTelemetry Core:** v1.58.0
-- **OpenTelemetry Contrib:** v0.152.0
+- **OpenTelemetry Core:** v1.71.0
+- **OpenTelemetry Contrib:** v0.165.1
 - **Status:** Production Ready
 
 ---
@@ -189,25 +189,25 @@ dist:
   module: github.com/telemetryflow/telemetryflow-collector
   name: tfo-collector
   description: TelemetryFlow Collector (OCB Native)
-  version: 1.2.1
+  version: 1.4.0
   output_path: ./build
-  otelcol_version: 0.152.0
+  otelcol_version: 0.165.0
 
 receivers:
-  - gomod: github.com/telemetryflow/tfootlp v1.2.1
-  - gomod: github.com/open-telemetry/opentelemetry-collector/receiver/otlpreceiver v1.58.0
+  - gomod: github.com/telemetryflow/tfootlp v1.4.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector/receiver/otlpreceiver v1.71.0
 
 exporters:
-  - gomod: github.com/telemetryflow/tfo v1.2.1
-  - gomod: github.com/open-telemetry/opentelemetry-collector/exporter/otlphttpexporter v1.58.0
+  - gomod: github.com/telemetryflow/tfo v1.4.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector/exporter/otlphttpexporter v1.71.0
 
 extensions:
-  - gomod: github.com/telemetryflow/tfoauth v1.2.1
-  - gomod: github.com/telemetryflow/tfoidentity v1.2.1
+  - gomod: github.com/telemetryflow/tfoauth v1.4.0
+  - gomod: github.com/telemetryflow/tfoidentity v1.4.0
 
 connectors:
-  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/connector/spanmetricsconnector v0.152.0
-  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/connector/servicegraphconnector v0.152.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/connector/spanmetricsconnector v0.165.1
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/connector/servicegraphconnector v0.165.1
 ```
 
 ### Component Counts
@@ -255,7 +255,7 @@ docker-compose logs -f tfo-collector
 
 ```bash
 docker build \
-  --build-arg VERSION=1.2.1 \
+  --build-arg VERSION=1.4.0 \
   --build-arg OTEL_VERSION=0.165.0 \
   -t telemetryflow/telemetryflow-collector:1.4.0 .
 
@@ -378,7 +378,7 @@ metadata:
   namespace: observability
   labels:
     app: tfo-collector
-    version: "1.2.1"
+    version: "1.4.0"
 spec:
   replicas: 3
   selector:
@@ -388,7 +388,7 @@ spec:
     metadata:
       labels:
         app: tfo-collector
-        version: "1.2.1"
+        version: "1.4.0"
     spec:
       serviceAccountName: tfo-collector
       containers:
@@ -817,4 +817,4 @@ make version            # Show version information
 
 ---
 
-**Version:** 2.6.0 | **Component:** TFO-Collector v1.4.0 | **OTEL Core:** v1.58.0 | **Contrib:** v0.152.0 | **Last Updated:** November 2026
+**Version:** 2.6.0 | **Component:** TFO-Collector v1.4.0 | **OTEL Core:** v1.71.0 | **Contrib:** v0.165.1 | **Last Updated:** November 2026

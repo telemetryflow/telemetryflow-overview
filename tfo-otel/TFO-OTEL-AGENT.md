@@ -242,7 +242,7 @@ docker-compose logs -f tfo-agent
 
 ```bash
 docker build \
-  --build-arg VERSION=1.2.0 \
+  --build-arg VERSION=1.3.8 \
   --build-arg GIT_COMMIT=$(git rev-parse --short HEAD) \
   --build-arg GIT_BRANCH=$(git rev-parse --abbrev-ref HEAD) \
   --build-arg BUILD_TIME=$(date -u '+%Y-%m-%dT%H:%M:%SZ') \
@@ -341,7 +341,7 @@ metadata:
   namespace: observability
   labels:
     app: tfo-agent
-    version: "1.2.0"
+    version: "1.3.8"
 spec:
   selector:
     matchLabels:
@@ -350,7 +350,7 @@ spec:
     metadata:
       labels:
         app: tfo-agent
-        version: "1.2.0"
+        version: "1.3.8"
     spec:
       serviceAccountName: tfo-agent
       hostNetwork: true
@@ -716,13 +716,23 @@ tfo-agent version
 
 # Output:
 # TelemetryFlow Agent
-# Version:    1.2.0
+# Version:    1.3.8
 # Git Commit: abc1234
 # Git Branch: main
-# Build Time: 2026-05-14T00:00:00Z
+# Build Time: 2026-11-22T00:00:00Z
 # Go Version: go1.26
 # OTEL SDK:   v1.48.0
 ```
+
+### Generate a Diagnostic Bundle (TFO-Agent Flare v1.3.8)
+
+```bash
+# Collect a redacted support bundle (config, recent logs, pprof, health)
+tfo-agent flare --output /tmp/tfo-agent-flare.zip
+```
+
+Secrets are redacted before the archive is written (redaction-first / fail-closed),
+and an auto-flare is captured on crash for later inspection.
 
 ---
 
@@ -754,7 +764,7 @@ sequenceDiagram
 ```json
 {
   "agent_id": "auto-generated-uuid",
-  "version": "1.2.0",
+  "version": "1.3.8",
   "hostname": "prod-node-01",
   "ip_address": "10.0.1.15",
   "capabilities": [

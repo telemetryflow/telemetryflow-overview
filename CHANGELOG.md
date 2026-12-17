@@ -36,12 +36,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.6.0] - 2026-11-22
 
+### Added
+
+- **Error Tracking — TFO-Sentry** documented (`Signals → APM → Error Tracking`):
+  Sentry-compatible ingest gateway (DSN-authenticated, off by default), JS
+  source-map symbolication, and an HMAC-verified Sentry webhook with trace-id
+  correlation.
+- **Valkey as the default cache/queue backend** (Redis-compatible, open-source):
+  `cache-valkey` (allkeys-lru) + `queue-valkey` (noeviction, BullMQ). Redis
+  remains an optional fallback (`CACHE_L2_PROVIDER=redis`).
+- **TFO-Agent v1.3.8 capabilities** — deployment reporting (`tfo-agent deploy`),
+  a local RUM ingestion edge (`tfo-agent rum-proxy`), **TFO-Agent Flare v1.3.8**
+  (`tfo-agent flare` — redacted diagnostic bundle with auto-flare on crash), and
+  PostgreSQL 14→18 DB-collector compatibility.
+- **TFO-Collector v1.4.0 upgrade notes** — OpenTelemetry Collector `0.165`
+  (core `0.165.0` / contrib `0.165.1` / stable pdata `v1.71.0`), gzip
+  HTTP-receiver decompression, and the `X-TelemetryFlow-Agent-ID` identity alias.
+
 ### Changed
 
 - **Doc-set version aligned to the TelemetryFlow Platform release (2.6.0)** —
   version badges + per-page `Version:` headers `1.4.0` → `2.6.0`.
-- **Component versions refreshed to latest:** TFO-Agent `v1.3.7`, TFO-Collector
-  `v1.4.0` (OTel base Core `v1.71.0` / Contrib `v0.165.1`, SDK `v1.47.0`).
+- **Component versions refreshed to latest:** TFO-Agent `v1.3.8` + TFO-Agent
+  Flare `v1.3.8` (OTEL SDK `v1.48.0`), TFO-Collector `v1.4.0` (OTel base Core
+  `v1.71.0` / Contrib `v0.165.1`).
 - **TFO-Platform v2.6.0 documented as its two components** — TFO-Backend `v2.6.0`
   + TFO-Viz `v2.6.0` (new entries in `architecture/01-SYSTEM-ARCHITECTURE.md`).
 
@@ -350,8 +368,8 @@ See [SECURITY.md](SECURITY.md) for security policy and vulnerability reporting.
 
 ## Release Information
 
-- **Current Version**: 1.4.0
-- **Release Date**: May 14th, 2026
+- **Current Version**: 2.6.0
+- **Release Date**: November 22nd, 2026
 - **Status**: Production Documentation
 - **License**: Apache-2.0
 

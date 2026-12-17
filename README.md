@@ -87,8 +87,9 @@
   off by default), JS source-map symbolication, and an HMAC-verified Sentry webhook
   with trace-id correlation. **Deployment Tracking** is in groundwork.
 - **TFO-Agent v1.3.8** — deployment reporting (`tfo-agent deploy`), a local RUM
-  ingestion edge (`tfo-agent rum-proxy`), and PostgreSQL 14→18 DB-collector
-  compatibility.
+  ingestion edge (`tfo-agent rum-proxy`), a redacted diagnostic bundle
+  (**TFO-Agent Flare v1.3.8**, `tfo-agent flare`, with auto-flare on crash), and
+  PostgreSQL 14→18 DB-collector compatibility.
 - **TFO-Collector v1.4.0** — OpenTelemetry Collector **0.165** (core 0.165.0 /
   contrib 0.165.1 / stable pdata v1.71.0) + security patches, gzip HTTP-receiver
   decompression, agent-identity header alias.
@@ -287,7 +288,7 @@ sequenceDiagram
 
 #### TFO Agent v1.3.8 — One-For-All Collector
 
-**New in v1.3.6/1.3.7:** deployment reporting (`tfo-agent deploy`), a local RUM ingestion edge (`tfo-agent rum-proxy`), and PostgreSQL 14→18 compatibility across the DB collectors (PostgreSQL/MySQL/MSSQL/MongoDB/TimescaleDB).
+**New in v1.3.8:** deployment reporting (`tfo-agent deploy`), a local RUM ingestion edge (`tfo-agent rum-proxy`), a redacted diagnostic bundle (**TFO-Agent Flare v1.3.8** — `tfo-agent flare` captures config, recent logs, pprof, and health, with auto-flare on crash), and PostgreSQL 14→18 compatibility across the DB collectors (PostgreSQL/MySQL/MSSQL/MongoDB/TimescaleDB).
 
 ```mermaid
 graph TB
@@ -324,6 +325,7 @@ graph TB
 - **cAdvisor Scraping**: Prometheus endpoint scraper for container metrics
 - **39+ Integrations**: Cloud (GCP, Azure, AWS, Alibaba), APM (Datadog, New Relic, Dynatrace, Instana), OSS (SigNoz, Coroot, HyperDX, OpenObserve, Netdata), Streaming (Kafka, Loki, InfluxDB), Network (Cisco, SNMP, MQTT)
 - **Resilient**: Disk-backed buffer, auto-reconnection, graceful shutdown
+- **Diagnostics (TFO-Agent Flare v1.3.8)**: `tfo-agent flare` — redacted support bundle (config, recent logs, pprof, health) with auto-flare on crash
 - **Cross-Platform**: Linux, macOS, Windows
 
 #### TFO Collector v1.4.0 — OCB-Native Gateway
@@ -827,8 +829,8 @@ For detailed architecture documentation, see:
 | **Agent**        | Go                    | 1.26+    | TFO Agent (infrastructure collection) |
 | **Collector**    | Go (OCB)              | 1.26+    | TFO Collector (OTLP gateway)          |
 | **OTEL SDK**     | OpenTelemetry Go      | v1.48.0  | Agent instrumentation                 |
-| **OTEL Core**    | OpenTelemetry         | v1.58.0  | Collector core                        |
-| **OTEL Contrib** | OpenTelemetry Contrib | v0.152.0 | Collector community components        |
+| **OTEL Core**    | OpenTelemetry         | v1.71.0  | Collector core                        |
+| **OTEL Contrib** | OpenTelemetry Contrib | v0.165.1 | Collector community components        |
 
 ---
 
@@ -988,7 +990,7 @@ graph LR
 | ClickHouse Base Tables         | 10                                      |
 | ClickHouse Materialized Views  | 24                                      |
 | BullMQ Queues                  | 6                                       |
-| Version                        | 1.4.0                                   |
+| Version                        | 2.6.0                                   |
 
 ---
 

@@ -23,7 +23,7 @@
 
 ## Overview
 
-This document explains the complete ingestion pipeline from **TFO-Agent v1.3.8** → **TFO-Collector v1.4.0** → **TelemetryFlow Platform v1.4.0**.
+This document explains the complete ingestion pipeline from **TFO-Agent v1.3.8** → **TFO-Collector v1.4.0** → **TelemetryFlow Platform v2.6.0**.
 
 ### Pipeline Summary
 
