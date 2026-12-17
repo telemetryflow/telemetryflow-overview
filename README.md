@@ -108,66 +108,21 @@
 
 ---
 
-## Documentation Structure
+## Documentation Wiki
 
-This documentation is organized into the following sections:
+Browse the full documentation as a wiki. The **[📑 Sitemap](_Sidebar.md)** lists every page; each section below has its own index.
 
-```
-.
-├── README.md                          # This file - Platform overview
-├── architecture/
-│   ├── 01-SYSTEM-ARCHITECTURE.md      # High-level system architecture
-│   ├── 02-DATA-FLOW.md                # How data flows through the system
-│   ├── 03-MULTI-TENANCY.md            # Multi-tenancy architecture
-│   ├── 04-SECURITY.md                 # Security architecture
-│   ├── 05-PERFORMANCE.md              # Performance optimizations
-│   └── 06-RBAC-SYSTEM-PLATFORM.md     # 5-Tier RBAC system
-├── backend/
-│   ├── 00-BACKEND-OVERVIEW.md         # Backend architecture overview
-│   ├── 01-TECH-STACK.md               # Technology stack details
-│   ├── 02-DDD-CQRS.md                 # Domain-Driven Design & CQRS patterns
-│   ├── 03-MODULE-STRUCTURE.md         # Standard module structure
-│   ├── modules/
-│   │   ├── 100-core.md                # Core IAM module
-│   │   ├── 200-auth.md                # Authentication module
-│   │   ├── 300-api-keys.md            # API keys module
-│   │   ├── 400-telemetry.md           # Telemetry ingestion module
-│   │   ├── 500-monitoring.md          # Uptime monitoring module
-│   │   ├── 600-alerts.md              # Alerting module
-│   │   ├── 700-sso.md                 # Single Sign-On module
-│   │   ├── 800-audit.md               # Audit logging module
-│   │   ├── 900-dashboard.md           # Dashboard module
-│   │   ├── 1000-subscription.md       # Subscription module
-│   │   ├── 1100-agents.md             # Agent management module
-│   │   ├── 1200-status-page.md        # Status page module
-│   │   ├── 1300-export.md             # Data export module
-│   │   ├── 1400-query-builder.md      # Query builder module
-│   │   └── 1500-retention-policy.md   # Retention policy module
-│   └── shared/
-│       ├── logger.md                  # Logger module
-│       ├── cache.md                   # Cache module
-│       ├── queue.md                   # Queue module
-│       ├── messaging.md               # Messaging module
-│       ├── email.md                   # Email module
-│       └── cors.md                    # CORS module
-├── frontend/
-│   ├── 00-FRONTEND-OVERVIEW.md        # Frontend architecture overview
-│   ├── 01-TECH-STACK.md               # Vue 3, Vite, TypeScript
-│   ├── 02-MODULE-STRUCTURE.md         # Frontend module organization
-│   ├── 03-STATE-MANAGEMENT.md         # Pinia stores and composition
-│   ├── 04-ROUTING.md                  # Vue Router configuration
-│   └── 05-VISUALIZATION.md            # ECharts integration
-├── shared/
-│   ├── API-REFERENCE.md               # REST API documentation
-│   ├── DATABASE-SCHEMA.md             # PostgreSQL + ClickHouse schemas
-│   ├── NAMING-CONVENTIONS.md          # Coding standards
-│   └── OTLP-INGESTION.md              # OTLP ingestion guide
-└── deployment/
-    ├── DOCKER-COMPOSE.md              # Docker deployment
-    ├── KUBERNETES.md                  # Kubernetes deployment
-    ├── CONFIGURATION.md               # Environment configuration
-    └── PRODUCTION-CHECKLIST.md        # Production deployment guide
-```
+| Section | Contents |
+| ------- | -------- |
+| **[Architecture](architecture/README.md)** | System design, data flow, multi-tenancy, security, performance, 5-tier RBAC |
+| **[Backend](backend/README.md)** | NestJS DDD/CQRS backend — overview, tech stack, patterns, plus [business modules](backend/modules/README.md) & [shared services](backend/shared/README.md) |
+| **[Frontend](frontend/README.md)** | Vue 3 SPA — tech stack, module structure, state, routing, visualization |
+| **[Shared Reference](shared/README.md)** | API reference, database schema, naming conventions, OTLP ingestion |
+| **[Deployment](deployment/README.md)** | Configuration, Docker Compose, Kubernetes, production checklist |
+| **[TFO-OTEL (Agent & Collector)](tfo-otel/README.md)** | TFO-Agent v1.3.8 & TFO-Collector v1.4.0 — architecture, config, ingestion, deployment |
+| **[MCP Server](mcp/README.md)** | TelemetryFlow MCP server — install, config, commands, development |
+
+> **New here?** Start with **[Architecture → System Architecture](architecture/01-SYSTEM-ARCHITECTURE.md)**, then **[Backend Overview](backend/00-BACKEND-OVERVIEW.md)** and **[Frontend Overview](frontend/00-FRONTEND-OVERVIEW.md)**.
 
 ---
 

@@ -1,5 +1,7 @@
 # TelemetryFlow OTEL Agent & Collector
 
+[🏠 Documentation Home](../README.md) › TFO-OTEL · [📑 Sitemap](../_Sidebar.md)
+
 - **Version:** 2.6.0
 - **Last Updated:** November 2026
 - **Status:** Production Ready
